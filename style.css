@@ -1,0 +1,211 @@
+/* ===== ریست و تنظیمات پایه ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pastel-pink: #ffe4ec;
+  --balloon-red: #e63946;
+  --balloon-red-dark: #b21e2b;
+  --text-color: #5a2a3a;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Vazirmatn', 'Vazir', Tahoma, sans-serif;
+  background: #ffe4ec; /* بک‌گراند یکدست صورتی پاستلی */
+  color: var(--text-color);
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  cursor: default;
+}
+
+/* ===== کانواس کاغذرنگی ===== */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ===== بادکنک‌ها ===== */
+#balloonContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -180px;
+  border-radius: 50%;
+  will-change: transform;
+  animation: floatUp linear infinite;
+  background: radial-gradient(circle at 32% 28%, #ff8a95 0%, #ff5a6e 18%, var(--balloon-red) 50%, var(--balloon-red-dark) 100%);
+  box-shadow:
+    inset -8px -12px 20px rgba(0, 0, 0, 0.18),
+    inset 8px 8px 18px rgba(255, 255, 255, 0.55),
+    0 8px 18px rgba(180, 20, 45, 0.25);
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -38px;
+  left: 50%;
+  width: 1.5px;
+  height: 38px;
+  background: linear-gradient(to bottom, rgba(140, 30, 50, 0.7), rgba(140, 30, 50, 0));
+  transform: translateX(-50%);
+}
+
+.balloon::before {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 24%;
+  width: 28%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  filter: blur(1px);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(-4deg) scale(1);
+    opacity: 0;
+  }
+  8% { opacity: 1; }
+  50% {
+    transform: translateY(-55vh) translateX(22px) rotate(4deg) scale(1.04);
+  }
+  92% { opacity: 1; }
+  100% {
+    transform: translateY(-120vh) translateX(-18px) rotate(-3deg) scale(0.96);
+    opacity: 0;
+  }
+}
+
+/* ===== قلب‌های شناور ===== */
+#heartContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 1.4rem;
+  color: #ff4d6d;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: heartFloat linear infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 77, 109, 0.4));
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.85; }
+  90% { opacity: 0.7; }
+  100% {
+    transform: translateY(-110vh) translateX(var(--drift, 30px)) scale(1.1) rotate(var(--rot, 15deg));
+    opacity: 0;
+  }
+}
+
+/* ===== محتوای اصلی ===== */
+.main-content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.birthday-title {
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  font-weight: 800;
+  color: #fff;
+  text-shadow:
+    0 2px 0 #e63946,
+    0 4px 10px rgba(230, 57, 70, 0.45),
+    0 10px 26px rgba(230, 57, 70, 0.25);
+  letter-spacing: -0.5px;
+  line-height: 1.35;
+  padding: 0.5rem 1rem;
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+  animation: titleIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+  pointer-events: auto;
+}
+
+.birthday-message {
+  margin-top: 1.8rem;
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  font-weight: 500;
+  line-height: 2;
+  color: #6b3143;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 24px;
+  padding: 1.4rem 2rem;
+  box-shadow: 0 10px 30px rgba(200, 80, 110, 0.12);
+  max-width: 640px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: messageIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+  pointer-events: auto;
+}
+
+@keyframes titleIn {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes messageIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 600px) {
+  .birthday-message {
+    padding: 1.1rem 1.3rem;
+    line-height: 1.9;
+  }
+}
+
+@media (max-height: 600px) {
+  .birthday-title {
+    font-size: clamp(1.8rem, 6vw, 3.4rem);
+  }
+  .birthday-message {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    padding: 0.9rem 1.2rem;
+    line-height: 1.8;
+  }
+}
